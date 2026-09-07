@@ -26,9 +26,12 @@ class Database:
                 return False
 
         def get(self):
-            data = self.session.exec(select(self.GuestbookDb).order_by(self.GuestbookDb.id.desc())).all()
-            #print(data)
-            return data
+            try:
+                data = self.session.exec(select(self.GuestbookDb).order_by(self.GuestbookDb.id.desc())).all()
+                return data
+            except Exception:
+                self.session.rollback()
+                return []
 
         def delete(self, id : int) -> bool:
             cmd = select(self.GuestbookDb).where(self.GuestbookDb.id == id);
@@ -62,18 +65,26 @@ class Database:
 
         def get(self):
             cmd = select(self.BlogDb.id, self.BlogDb.title).order_by(self.BlogDb.id.desc())
-            data = self.session.exec(cmd).all()
-            items = []
-            for i in data:
-                items.append({"id": i[0], "title": i[1]})
-            return items
+            try:
+                data = self.session.exec(cmd).all()
+                items = []
+                for i in data:
+                    items.append({"id": i[0], "title": i[1]})
+                return items
+            except Exception:
+                self.session.rollback()
+                return []
 
         def get_by_id(self, id : int):
             cmd = select(self.BlogDb.title, self.BlogDb.content).where(self.BlogDb.id == id)
-            data = self.session.exec(cmd).first()
-            if data is not None:
-                return {"title": data[0], "content": data[1]}
-            return []
+            try:
+                data = self.session.exec(cmd).first()
+                if data is not None:
+                    return {"title": data[0], "content": data[1]}
+                return []
+            except Exception:
+                self.session.rollback()
+                return []
 
         def delete(self, id : int) -> bool:
             cmd = select(self.BlogDb).where(self.BlogDb.id == id);
@@ -124,18 +135,26 @@ class Database:
 
         def get(self):
             cmd = select(self.ProjectsDb.id, self.ProjectsDb.title).order_by(self.ProjectsDb.id.desc())
-            data = self.session.exec(cmd).all()
-            items = []
-            for i in data:
-                items.append({"id": i[0], "title": i[1]})
-            return items
+            try:
+                data = self.session.exec(cmd).all()
+                items = []
+                for i in data:
+                    items.append({"id": i[0], "title": i[1]})
+                return items
+            except Exception:
+                self.session.rollback()
+                return []
 
         def get_by_id(self, id : int):
             cmd = select(self.ProjectsDb.title, self.ProjectsDb.content).where(self.ProjectsDb.id == id)
-            data = self.session.exec(cmd).first()
-            if data is not None:
-                return {"title": data[0], "content": data[1]}
-            return []
+            try:
+                data = self.session.exec(cmd).first()
+                if data is not None:
+                    return {"title": data[0], "content": data[1]}
+                return []
+            except Exception:
+                self.session.rollback()
+                return []
 
         def delete(self, id : int) -> bool:
             cmd = select(self.ProjectsDb).where(self.ProjectsDb.id == id);

@@ -2,22 +2,12 @@ from hashlib import sha256
 import os
 
 from fastapi import Cookie, FastAPI, UploadFile
-#from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
 from database import Database
 
 app = FastAPI()
-"""
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5500"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-"""
 
 app.frontend("/", directory="../frontend", fallback="404.html")
 
