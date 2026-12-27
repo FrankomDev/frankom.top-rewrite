@@ -1,0 +1,158 @@
+@font-face {
+    font-family: Nosifer;
+    src: url(res/nosifer-font/Nosifer-Regular.ttf);
+}
+
+body {
+    background: url(res/img/stars.jpg);
+    background-color: black;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+section b {
+    color: red;
+    font-weight: bold;
+}
+
+section a {
+    color: red;
+    font-weight: bold;
+}
+
+main {
+    display: grid;
+    gap: 10px;
+    margin: auto;
+    max-width: 70%;
+}
+
+nav, section div, footer, aside {
+    background-color: black;
+    padding: 10px;
+    border-style: dashed;
+    border-width: 2px;
+    border-color: gray;
+    color: lightgray;
+    font-family: monospace;
+}
+
+nav {
+    text-align: center;
+}
+
+nav a {
+    text-decoration: none;
+    font-size: 0px;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: white;
+    font-family: Nosifer;
+    font-size: x-large;
+    font-style: oblique;
+}
+
+nav button:hover {
+    color: red;
+    font-style: normal;
+    cursor: pointer;
+}
+
+section {
+    display: flex;
+    gap: 10px;
+    background: none;
+    padding: 0px;
+    margin: 0px;
+}
+
+section div {
+    font-family: monospace;
+}
+
+footer {
+    text-align: center;
+}
+
+footer p {
+    color: lightgray;
+    font-size: large;
+    font-family: monospace;
+}
+
+footer p:hover {
+    color: red;
+    cursor: pointer;
+    font-style: oblique;
+}
+
+footer p:hover::before {
+    content: "☠";
+}
+footer p:hover::after {
+    content: "☠";
+}
+
+aside {
+    text-align: center;
+}
+aside #song-title {
+    font-weight: bold;
+}
+aside img {
+    width: 20px;
+    height: 20px;
+}
+aside img:hover {
+    cursor: pointer;
+}
+
+.slider {
+    --progress: 0%;
+
+    appearance: none;
+    border-radius: 10px;
+    height: 10px;
+    background-color: dimgrey;
+
+    background: linear-gradient(to right, darkred var(--progress, 0%), dimgrey 0);
+}
+
+.slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    background-image: url(res/img/skull.png);
+    background-size: 22px;
+    cursor: pointer;
+}
+.slider::-moz-range-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    background-image: url(res/img/skull.png);
+    background-size: 22px;
+    cursor: pointer;
+    border: none;
+    background-color: #00000000;
+}
+.slider::-moz-range-progress {
+    background-color: darkred;
+    height: 100%;
+    border-radius: 10px;
+}
+
+#song-volume {
+    display: none;
+}
+
+aside div {
+    display: flex;
+    gap: 10px;
+}

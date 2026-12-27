@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>frankom.top | HOME</title>
+        <link rel="stylesheet" href="static/style.css">
+        <script src="static/elements.js"></script>
+        <script src="static/audio.js" defer></script>
+        <style>
+            #left {
+                flex: 20%;
+                text-align: center;
+            }
+            #right {
+                flex: 80%;
+                font-size: large;
+            }
+            #left h2 {
+                font-family: Nosifer;
+                color: white;
+            }
+            #left h2:hover {
+                color: red;
+                cursor: pointer;
+                font-style: oblique;
+            }
+            #left h2:hover::before {
+                content: "☠";
+            }
+            #left h2:hover::after {
+                content: "☠";
+            }
+            #left img {
+                width: 200px;
+                height: 200px;
+                border-radius: 100%;
+                border-style: solid;
+                border-width: 5px;
+                border-color: lightgray;
+            }
+            #age {
+                font-style: oblique;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+
+    <body>
+        <main>
+
+            <frankom-nav></frankom-nav>
+
+            <section>
+                <div id="left">
+                    <h2>frankom</h2>
+                    <img src="static/res/img/me.jpg" alt="me">
+                    <p id="age"></p>
+                </div>
+
+                <div id="right">
+                    <p>
+                    <b>welcome to my site!</b>
+                    i'm frankom so just regular creature on earth <br>
+                    i enjoy nerdy computer stuff like programming, servers, operating systems, etc... <b>(i use arch)</b> <br>
+                    i also ride motorcycle <br>
+                    <br>
+                    <img src="static/res/img/tux.gif" alt="tux" style="float: right; display: inline;">
+                    i made this site 4fun so nice if you may enjoy it!! <br>
+                    read other pages many cool stuff here <br>
+                    <br>
+                    so what more you want to know >:( <br>
+                    you can view my <a href="https://github.com/FrankomDev" target="_blank">github</a> instead :D <br>
+                    </p>
+                    <img src="static/res/img/needsleep.gif" alt="i need sleep">
+                </div>
+            </section>
+
+            <frankom-music></frankom-music>
+
+            <frankom-footer></frankom-footer>
+
+        </main>
+
+        <script>
+          let age = document.getElementById("age");
+
+          function display_age() {
+            let today = new Date();
+            let birthday = new Date("2009-12-05");
+
+            let es_time = today-birthday;
+            es_time = es_time / (1000*3600*24*365.25);
+            es_time = es_time.toFixed(10);
+            age.textContent = `age: ${es_time}`;
+            requestAnimationFrame(display_age);
+          }
+          display_age();
+        </script>
+    </body>
+</html>

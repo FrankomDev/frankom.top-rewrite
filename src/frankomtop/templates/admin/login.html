@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>frankom.top | LOGIN</title>
+        <link rel="stylesheet" href="/static/style.css">
+        <script src="/static/elements.js"></script>
+        <script src="/static/audio.js" defer></script>
+        <style>
+            section div {
+                flex: 100%;
+                width: 100%;
+            }
+            form input, form button {
+                font-family: monospace;
+                background-color: black;
+                color: lightgray;
+                border: solid;
+                border-color: gray;
+                border-width: 2px;
+                font-size: large;
+            }
+            form button:hover {
+                border-color: darkgray;
+            }
+            form section {
+                justify-content: center;
+            }
+            section p {
+                text-align: center;
+                font-weight: bold;
+                font-size: x-large;
+            }
+            #error {
+                background-color: red;
+                color: white;
+                padding: 10px;
+                font-size: large;
+                font-family: monospace;
+                font-weight: bold;
+                width: 25%;
+                border: none;
+                margin: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <frankom-nav></frankom-nav>
+
+            <section>
+                <div>
+                    <div id="error">{{error}}</div>
+                    <p>login to admin panel ;P</p>
+                    <form action="/admin/login" method="post">
+                        <section>
+                            <input type="password" name="password" id="password" placeholder="pa$$w0rd" required>
+                            <button type="submit">try ur luck</button>
+                        </section>
+                    </form>
+                    <br>
+                </div>
+            </section>
+            <script src="/static/error.js"></script>
+
+            <frankom-music></frankom-music>
+
+            <frankom-footer></frankom-footer>
+        </main>
+    </body>
+</html>

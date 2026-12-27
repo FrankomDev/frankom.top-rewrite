@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>frankom.top | GUESTBOOK</title>
+	<link rel="stylesheet" href="static/style.css">
+	<script src="static/elements.js"></script>
+	<script src="static/audio.js" defer></script>
+	<style>
+	    #right {
+			flex: 75%;
+			font-size: large;
+	    }
+		#right p, #right b {
+			word-break: break-all;
+		}
+		#left {
+		    flex: 25%;
+			text-align: center;
+		}
+		#left input {
+		    max-width: 40%;
+		}
+		#left textarea {
+		    resize: none;
+		}
+		#left textarea, #left input, #left button {
+		    font-family: monospace;
+			background-color: black;
+			color: lightgray;
+			border-style: solid;
+			border-color: gray;
+			border-width: 2px;
+			font-size: large;
+		}
+		#left button:hover {
+		    border-color: darkgray;
+		}
+		@keyframes blink {
+		    0% {
+				opacity: 100%;
+			}
+			50% {
+			    opacity: 0%;
+			}
+			100% {
+			    opacity: 100%;
+			}
+		}
+		#left p {
+		    color: gray;
+		    animation: blink 2s infinite;
+		}
+		#error {
+			background-color: red;
+			color: white;
+			padding: 10px;
+			font-size: large;
+			font-family: monospace;
+			font-weight: bold;
+			width: 50%;
+			border: none;
+			margin: auto;
+		}
+	</style>
+    </head>
+
+    <body>
+        <main>
+            <frankom-nav></frankom-nav>
+
+            <section>
+                <div id="left">
+                    <form action="/guestbook" method="post" onsubmit="post()">
+                        <p>be nice pls</p>
+                        <input type="text" id="username" name="username" placeholder="username" required>
+                        <br>
+                        <br>
+                        <textarea name="message" id="message" placeholder="message" rows="6" cols="24" maxlength="250" required></textarea>
+                        <br>
+                        <br>
+                        <button type="submit">post</button>
+                    </form>
+                </div>
+
+                <div id="right">
+                    <div id="error">{{error}}</div>
+
+                    {% for i in entries %}
+
+                        <b>{{i[0]}}</b>
+                        <p>{{i[1]}}</p>
+                        <hr style="border-color: lightgray;">
+
+                    {% endfor %}
+
+                </div>
+
+                <script src="/static/error.js"></script>
+                <script>
+                  function post() {
+                    if (window.localStorage.getItem("posted") == 1) {
+                      event.preventDefault();
+                      error.innerText = "You already posted!";
+                      error.style.display = "block";
+                    }
+                  }
+
+                  if (document.cookie.includes("posted")) {
+                    window.localStorage.setItem("posted", 1);
+                  }
+                </script>
+            </section>
+
+            <frankom-music></frankom-music>
+
+            <frankom-footer></frankom-footer>
+        </main>
+    </body>
+</html>
