@@ -22,7 +22,7 @@ def links():
 def guestbook():
     error = ""
     code = 200
-    if request.method == 'POST':
+    if request.method == "POST":
         username = request.form.get("username")
         message = request.form.get("message")
         username_not_empty = bool(str(username).strip(' '))
@@ -44,15 +44,26 @@ def guestbook():
 
     entries = db.get_guestbook()
     response = make_response(render_template("guestbook.html", error=error, entries=entries), code)
-    if not error:
+    if not error and request.method == "POST":
         response.set_cookie("posted", "1", max_age=120)
 
     return response
 
-@main.route("/posts")
+@main.route("/posts", methods=['GET', 'POST'])
 def posts():
-    entries = db.get_posts_all()
-    return render_template("posts.html", entries=entries)
+    # posting is here not in admin one because i wanted it to be like in guestbook but this one requires admin
+    if request.method == "POST":
+        if session.get("admin"):
+            title = request.form.get("title")
+            content = request.form.get("content")
+            if title and content:
+                db.publish_posts(title, content)
+                return redirect("/posts")
+
+        return redirect("/admin/login")
+    else:
+        entries = db.get_posts_all()
+        return render_template("posts.html", entries=entries)
 
 @main.route("/posts/<id>")
 def post(id):
@@ -105,5 +116,40 @@ def admin_guestbook():
         if session.get("admin"):
             entries = db.get_guestbook()
             return render_template("admin/guestbook.html", entries=entries)
+
+    return redirect("/admin/login")
+
+@admin.route("/posts", methods=['GET', 'POST'])
+def admin_posts():
+    if request.method == "POST":
+        id = request.form.get("id")
+        title = request.form.get("title")
+        content = request.form.get("content")
+
+        # so yeah the thing here is that if form only provides id it means that its to delete
+        # and when it provides all three it means its to update
+        if session.get("admin"):
+            if title and content and id:
+                db.edit_posts(int(id), title, content)
+                return redirect("/posts")
+            elif id:
+                db.delete_posts(int(id))
+                return redirect("/admin/posts")
+    else:
+        if session.get("admin"):
+            entries = db.get_posts_all()
+            return render_template("admin/posts.html", entries=entries)
+
+    return redirect("/admin/login")
+
+@admin.route("/editor")
+def editor():
+    if session.get("admin"):
+        id = request.args.get("id")
+        entry = None
+        if id is not None:
+            entry = db.get_posts_one(int(id))
+        print(entry)
+        return render_template("admin/editor.html", entry=entry)
 
     return redirect("/admin/login")

@@ -31,7 +31,7 @@
                         <form action="/admin/guestbook" method="post" onsubmit="delete_entry()">
                             <b>{{i[0]}}</b>
                             <p>{{i[1]}}</p>
-                            <input type="text" name="id" id="id" value="{{i[0]}}" style="display: none;" readonly>
+                            <input type="hidden" name="id" id="id" value="{{i[0]}}" readonly>
                             <button type="submit">delete</button>
                             <hr>
                         </form>

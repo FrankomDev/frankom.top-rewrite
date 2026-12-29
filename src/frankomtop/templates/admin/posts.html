@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>frankom.top | ADMIN</title>
+        <link rel="stylesheet" href="/static/style.css">
+        <link rel="stylesheet" href="/static/mobile.css">
+        <script src="/static/elements.js"></script>
+        <style>
+            section div {
+                flex: 100%;
+                font-size: large;
+            }
+            span {
+                font-style: italic;
+            }
+            article {
+                text-align: center;
+            }
+            article button {
+                font-size: large;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <frankom-admin-nav></frankom-admin-nav>
+
+            <section>
+                <div>
+                    <article>
+                        <a href="/admin/editor">
+                            <button type="button" id="new">new post</button>
+                        </a>
+                    </article>
+                    <hr>
+                    <br>
+
+                    {% for i in entries %}
+
+                        <form action="/admin/posts" method="post" onsubmit="delete_entry()">
+                            <b>{{i[1]}}
+                                <br>
+                                <span>{{i[2]}}</span>
+                            </b>
+                            <br>
+                            <br>
+                            <input type="hidden" name="type" id="type" value="delete" readonly>
+                            <input type="hidden" name="id" id="id" value="{{i[0]}}" readonly>
+                            <button type="submit">delete</button>
+                            <a href="/admin/editor?id={{i[0]}}">
+                                <button type="button">edit</button>
+                            </a>
+                            <hr>
+                        </form>
+
+                    {% endfor %}
+                </div>
+
+                <script>
+                  function delete_entry() {
+                    if (!window.confirm("are u sure?")) event.preventDefault();
+                  }
+                </script>
+            </section>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>frankom.top | ADMIN</title>
+        <link rel="stylesheet" href="/static/style.css">
+        <link rel="stylesheet" href="/static/mobile.css">
+        <script src="/static/elements.js"></script>
+        <style>
+            section div {
+                flex: 100%;
+            }
+            form input, form button, form textarea {
+                font-size: large;
+            }
+            form section {
+                display: block;
+                text-align: center;
+            }
+            form textarea, form input {
+                resize: none;
+                width: 80%;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <frankom-admin-nav></frankom-admin-nav>
+
+            <section>
+                <div>
+                    <form action="/posts" method="post">
+                        <section>
+                            <h2>Editor</h2>
+                            <input type="text" name="title" id="title" placeholder="title" value="{{entry[2]}}" required>
+                            <br>
+                            <br>
+                            <textarea name="content" id="content" rows="8" cols="80" placeholder="content" required>{{entry[3]}}</textarea>
+                            <br>
+                            <br>
+                            <input type="hidden" name="id" id="id" value="{{entry[0]}}" readonly>
+                            <button type="submit">post</button>
+                        </section>
+                    </form>
+                    <script>
+                      const form = document.querySelector("form");
+                      if (form.title.value != "") {
+                        form.action = "/admin/posts";
+                      }
+                    </script>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

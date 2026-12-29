@@ -41,7 +41,7 @@ class Footer extends HTMLElement {
           <p>© 2026 frankom</p>
       </footer>
 
-      <a href="admin/login">
+      <a href="/admin/login">
           <button type="button" id="admin">admin</button>
       </a>
     `;
@@ -91,8 +91,8 @@ class AdminNav extends HTMLElement {
               <button type="button">guestbook</button>
           </a>
 
-          <a href="#">
-              <button type="button">something</button>
+          <a href="/admin/posts">
+              <button type="button">posts</button>
           </a>
       </nav>
     `;

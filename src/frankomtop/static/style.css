@@ -114,6 +114,11 @@ aside img:hover {
     cursor: pointer;
 }
 
+hr {
+    border-color: lightgray;
+    border-style: solid;
+}
+
 .slider {
     --progress: 0%;
 
@@ -178,4 +183,15 @@ button:hover {
     bottom: 0px;
     left: 0px;
     font-size: xx-small;
+}
+
+#error {
+    background-color: red;
+    color: white;
+    padding: 10px;
+    font-size: large;
+    font-family: monospace;
+    font-weight: bold;
+    border: none;
+    margin: auto;
 }
