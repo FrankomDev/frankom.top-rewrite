@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>frankom.top | POSTZ</title>
+	<link rel="stylesheet" href="static/style.css">
+	<link rel="stylesheet" href="static/mobile.css">
+	<script src="static/elements.js"></script>
+	<script src="static/audio.js" defer></script>
+	<style>
+	    #right {
+			flex: 60%;
+			font-size: large;
+	    }
+		#left {
+		    flex: 40%;
+			text-align: center;
+		}
+		img {
+		    width: 60%;
+		}
+		#right p, #right span {
+		    font-size: medium;
+		}
+		li:hover {
+		    font-weight: bold;
+			color: red;
+			cursor: pointer;
+		}
+		#right a {
+		    text-decoration: none;
+			color: lightgray;
+            font-weight: normal;
+		}
+		li span {
+		   font-style: italic;
+		}
+	</style>
+    </head>
+
+    <body>
+        <main>
+            <frankom-nav></frankom-nav>
+
+            <section>
+                <div id="left">
+                    <p>my blog or something <br>
+                        enjoy
+                    </p>
+                    <img src="static/res/img/skeleton.gif" alt="skeleton">
+                </div>
+
+                <div id="right">
+
+                    <p>yo maybe i'll write something here sometimes... :p <br>
+                        date format is dd.mm.yyyy if u care
+                    </p>
+
+                    <ul>
+
+                    {% for i in entries %}
+
+                        <a href="/posts/{{i[0]}}">
+                            <li>{{i[1]}} <br>
+                                <span>{{i[2].strftime("%d.%m.%Y")}}</span>
+                            </li>
+                        </a>
+
+                    {% endfor %}
+
+                    </ul>
+
+                </div>
+            </section>
+
+            <frankom-music></frankom-music>
+
+            <frankom-footer></frankom-footer>
+        </main>
+    </body>
+</html>

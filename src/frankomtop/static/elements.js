@@ -14,8 +14,8 @@ class Nav extends HTMLElement {
               <button type="button">hardware</button>
           </a>
 
-          <a href="test.html" onclick="save_state()">
-              <button type="button">projectz</button>
+          <a href="/posts" onclick="save_state()">
+              <button type="button">postz</button>
           </a>
 
           <a href="/links" onclick="save_state()">
@@ -40,6 +40,10 @@ class Footer extends HTMLElement {
       <footer>
           <p>© 2026 frankom</p>
       </footer>
+
+      <a href="admin/login">
+          <button type="button" id="admin">admin</button>
+      </a>
     `;
   }
 }

@@ -1,4 +1,4 @@
-from flask import Blueprint, make_response, redirect, render_template, request, session
+from flask import Blueprint, abort, make_response, redirect, render_template, request, session
 
 import frankomtop.database as db
 from frankomtop.admin import is_password_valid
@@ -48,6 +48,20 @@ def guestbook():
         response.set_cookie("posted", "1", max_age=120)
 
     return response
+
+@main.route("/posts")
+def posts():
+    entries = db.get_posts_all()
+    return render_template("posts.html", entries=entries)
+
+@main.route("/posts/<id>")
+def post(id):
+    entry = db.get_posts_one(id)
+    if entry is None:
+        #abort(404)
+        return redirect("/posts")
+
+    return render_template("post.html", entry=entry)
 
 @admin.route("/login", methods=['GET', 'POST'])
 def login():

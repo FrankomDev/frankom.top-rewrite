@@ -5,37 +5,23 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>frankom.top | GUESTBOOK</title>
 	<link rel="stylesheet" href="static/style.css">
+	<link rel="stylesheet" href="static/mobile.css">
 	<script src="static/elements.js"></script>
 	<script src="static/audio.js" defer></script>
 	<style>
 	    #right {
-			flex: 75%;
+			flex: 70%;
 			font-size: large;
 	    }
 		#right p, #right b {
 			word-break: break-all;
 		}
 		#left {
-		    flex: 25%;
+		    flex: 30%;
 			text-align: center;
 		}
-		#left input {
-		    max-width: 40%;
-		}
-		#left textarea {
-		    resize: none;
-		}
 		#left textarea, #left input, #left button {
-		    font-family: monospace;
-			background-color: black;
-			color: lightgray;
-			border-style: solid;
-			border-color: gray;
-			border-width: 2px;
 			font-size: large;
-		}
-		#left button:hover {
-		    border-color: darkgray;
 		}
 		@keyframes blink {
 		    0% {
@@ -62,6 +48,13 @@
 			width: 50%;
 			border: none;
 			margin: auto;
+		}
+		#left input, #left textarea {
+		    width: 80%;
+		    resize: none;
+		}
+		hr {
+		    border-color: lightgray;
 		}
 	</style>
     </head>
@@ -91,7 +84,7 @@
 
                         <b>{{i[0]}}</b>
                         <p>{{i[1]}}</p>
-                        <hr style="border-color: lightgray;">
+                        <hr>
 
                     {% endfor %}
 

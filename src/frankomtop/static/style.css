@@ -4,7 +4,7 @@
 }
 
 body {
-    background: url(res/img/stars.jpg);
+    background: url(res/img/forest.jpg);
     background-color: black;
     background-size: cover;
     background-position: center;
@@ -27,7 +27,7 @@ main {
     display: grid;
     gap: 10px;
     margin: auto;
-    max-width: 70%;
+    max-width: 50%;
 }
 
 nav, section div, footer, aside {
@@ -90,6 +90,7 @@ footer p:hover {
     color: red;
     cursor: pointer;
     font-style: oblique;
+    font-weight: bold;
 }
 
 footer p:hover::before {
@@ -117,6 +118,7 @@ aside img:hover {
     --progress: 0%;
 
     appearance: none;
+    border-width: 0px;
     border-radius: 10px;
     height: 10px;
     background-color: dimgrey;
@@ -155,4 +157,25 @@ aside img:hover {
 aside div {
     display: flex;
     gap: 10px;
+}
+
+button, input, textarea {
+    font-family: monospace;
+    background-color: black;
+    color: lightgray;
+    border: solid;
+    border-color: gray;
+    border-width: 2px;
+    cursor: pointer;
+}
+button:hover {
+    border-color: darkgray;
+    font-weight: bold;
+}
+
+#admin {
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    font-size: xx-small;
 }

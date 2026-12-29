@@ -1,5 +1,5 @@
 import os
-
+from datetime import datetime
 import sqlalchemy as db
 
 username = os.getenv("DB_USER")
@@ -12,15 +12,21 @@ engine = db.create_engine(f"mysql+pymysql://{username}:{password}@{address}:{por
 meta = db.MetaData()
 
 guestbook_table = db.Table(
-    'guestbook',
+    "guestbook",
     meta,
-    #db.Column('id', db.Integer, primary_key=True, autoincrement=True),
-    db.Column('username', db.VARCHAR(55), primary_key=True),
-    db.Column('message', db.VARCHAR(255))
+    db.Column("username", db.VARCHAR(55), primary_key=True),
+    db.Column("message", db.VARCHAR(255))
+)
+posts_table = db.Table(
+    "posts",
+    meta,
+    db.Column("id", db.Integer, primary_key=True, autoincrement=True),
+    db.Column("date", db.DATE, default=datetime.now().strftime("%Y-%m-%d")),
+    db.Column("title", db.VARCHAR(255)),
+    db.Column("content", db.TEXT)
 )
 
 meta.create_all(engine)
-
 
 def publish_guestbook(username : str, message : str) -> None:
     statement = guestbook_table.insert().values(username=username, message=message)
@@ -33,7 +39,7 @@ def get_guestbook():
         result = conn.execute(statement)
         return result.fetchall()
 
-def delete_guestbook(username : str):
+def delete_guestbook(username : str) -> None:
     statement = guestbook_table.delete().where(guestbook_table.c.username == username)
     with engine.begin() as conn:
         conn.execute(statement)
@@ -43,3 +49,16 @@ def in_guestbook(username : str) -> bool:
     with engine.begin() as conn:
         result = conn.execute(statement).fetchone()
         return result is not None
+
+
+def get_posts_all():
+    statement = db.select(posts_table.c.id, posts_table.c.title, posts_table.c.date)
+    with engine.begin() as conn:
+        result = conn.execute(statement)
+        return result.fetchall()
+
+def get_posts_one(id : int):
+    statement = db.select(posts_table.c.title, posts_table.c.content, posts_table.c.date).where(posts_table.c.id == id)
+    with engine.begin() as conn:
+        result = conn.execute(statement).fetchone()
+        return result

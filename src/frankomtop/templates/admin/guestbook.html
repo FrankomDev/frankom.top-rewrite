@@ -5,26 +5,18 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>frankom.top | ADMIN</title>
         <link rel="stylesheet" href="/static/style.css">
+        <link rel="stylesheet" href="/static/mobile.css">
         <script src="/static/elements.js"></script>
         <style>
             section div {
                 flex: 100%;
-                width: 100%;
                 font-size: large;
             }
             div p, div b {
                 word-break: break-all;
             }
-            div button {
-                font-family: monospace;
-                background-color: black;
-                color: lightgray;
-                border: solid;
-                border-color: gray;
-                border-width: 2px;
-            }
-            div button:hover {
-                border-color: darkgray;
+            hr {
+                border-color: lightgray;
             }
         </style>
     </head>
@@ -39,12 +31,9 @@
                         <form action="/admin/guestbook" method="post" onsubmit="delete_entry()">
                             <b>{{i[0]}}</b>
                             <p>{{i[1]}}</p>
-                            <!--
-                            <button type="button" onclick='delete_entry("{{i[0]}}")'>delete</button>
-                            -->
                             <input type="text" name="id" id="id" value="{{i[0]}}" style="display: none;" readonly>
                             <button type="submit">delete</button>
-                            <hr style="border-color: lightgray;">
+                            <hr>
                         </form>
 
                     {% endfor %}
